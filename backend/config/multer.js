@@ -1,8 +1,12 @@
 import multer from "multer";
 import path from "path";
 import fs from "fs";
+import os from "os";
+import { fileURLToPath } from "url";
 
-const uploadDir = path.join(process.cwd(), "uploads");
+export const uploadDir = process.env.VERCEL
+  ? path.join(os.tmpdir(), "voyageai-uploads")
+  : path.join(path.dirname(fileURLToPath(import.meta.url)), "../uploads");
 if (!fs.existsSync(uploadDir)) {
   fs.mkdirSync(uploadDir, { recursive: true });
 }

@@ -2,10 +2,9 @@ import express from "express";
 import dotenv from "dotenv";
 import cors from "cors";
 import morgan from "morgan";
-import path from "path";
-import { fileURLToPath } from "url";
 
 import connectDB from "./config/db.js";
+import { uploadDir } from "./config/multer.js";
 import { notFound, errorHandler } from "./middleware/errorMiddleware.js";
 
 import authRoutes from "./routes/authRoutes.js";
@@ -20,8 +19,6 @@ import contactRoutes from "./routes/contactRoutes.js";
 dotenv.config();
 
 const app = express();
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
 const clientUrl = process.env.CLIENT_URL || "http://localhost:5173";
 const isDevelopment = process.env.NODE_ENV !== "production";
 
@@ -58,7 +55,7 @@ if (process.env.NODE_ENV !== "production") {
   app.use(morgan("dev"));
 }
 
-app.use("/uploads", express.static(path.join(__dirname, "uploads")));
+app.use("/uploads", express.static(uploadDir));
 
 app.get("/api/health", (req, res) => {
   res.json({ success: true, message: "VoyageAI API is running" });
