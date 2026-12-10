@@ -18,7 +18,6 @@ import aiRoutes from "./routes/aiRoutes.js";
 import contactRoutes from "./routes/contactRoutes.js";
 
 dotenv.config();
-connectDB();
 
 const app = express();
 const __filename = fileURLToPath(import.meta.url);
@@ -65,6 +64,15 @@ app.get("/api/health", (req, res) => {
   res.json({ success: true, message: "VoyageAI API is running" });
 });
 
+app.use("/api", async (req, res, next) => {
+  try {
+    await connectDB();
+    next();
+  } catch (error) {
+    next(error);
+  }
+});
+
 app.use("/api/auth", authRoutes);
 app.use("/api/users", userRoutes);
 app.use("/api/destinations", destinationRoutes);
@@ -77,8 +85,11 @@ app.use("/api/contact", contactRoutes);
 app.use(notFound);
 app.use(errorHandler);
 
-const PORT = process.env.PORT || 5000;
+if (!process.env.VERCEL) {
+  const PORT = process.env.PORT || 5000;
+  app.listen(PORT, () => {
+    console.log(`VoyageAI server running in ${process.env.NODE_ENV || "development"} mode on port ${PORT}`);
+  });
+}
 
-app.listen(PORT, () => {
-  console.log(`VoyageAI server running in ${process.env.NODE_ENV || "development"} mode on port ${PORT}`);
-});
+export default app;
