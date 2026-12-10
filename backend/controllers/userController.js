@@ -107,12 +107,55 @@ export const updateUser = asyncHandler(async (req, res) => {
     throw new Error("User not found");
   }
 
+  const isSelf = user._id.toString() === req.user._id.toString();
+  const willRemoveAdmin =
+    user.role === "admin" &&
+    user.isActive &&
+    (req.body.role === "user" ||
+      (typeof req.body.isActive === "boolean" && req.body.isActive === false));
+
+  if (isSelf && req.body.role === "user") {
+    res.status(400);
+    throw new Error("You can't remove your own admin access.");
+  }
+
+  if (isSelf && req.body.isActive === false) {
+    res.status(400);
+    throw new Error("You can't deactivate your own admin account.");
+  }
+
+  if (willRemoveAdmin) {
+    const activeAdminCount = await User.countDocuments({
+      role: "admin",
+      isActive: true,
+    });
+    if (activeAdminCount <= 1) {
+      res.status(400);
+      throw new Error("At least one active admin is required.");
+    }
+  }
+
   user.role = req.body.role || user.role;
   if (typeof req.body.isActive === "boolean") {
     user.isActive = req.body.isActive;
   }
 
   const updatedUser = await user.save();
+
+  if (willRemoveAdmin) {
+    const activeAdminCount = await User.countDocuments({
+      role: "admin",
+      isActive: true,
+    });
+    if (activeAdminCount === 0) {
+      user.role = "admin";
+      user.isActive = true;
+      await user.save();
+      res.status(400);
+      throw new Error("At least one active admin is required.");
+    }
+  }
+
   res.json({ success: true, data: updatedUser });
 });
 
@@ -120,13 +163,42 @@ export const updateUser = asyncHandler(async (req, res) => {
 // @route   DELETE /api/users/:id
 // @access  Private/Admin
 export const deleteUser = asyncHandler(async (req, res) => {
-  const user = await User.findById(req.params.id);
+  const user = await User.findById(req.params.id).select("+password");
 
   if (!user) {
     res.status(404);
     throw new Error("User not found");
   }
 
+  if (user._id.toString() === req.user._id.toString()) {
+    res.status(400);
+    throw new Error("You can't delete your own admin account.");
+  }
+
+  if (user.role === "admin" && user.isActive) {
+    const activeAdminCount = await User.countDocuments({
+      role: "admin",
+      isActive: true,
+    });
+    if (activeAdminCount <= 1) {
+      res.status(400);
+      throw new Error("At least one active admin is required.");
+    }
+  }
+
   await user.deleteOne();
+  if (user.role === "admin" && user.isActive) {
+    const activeAdminCount = await User.countDocuments({
+      role: "admin",
+      isActive: true,
+    });
+    if (activeAdminCount === 0) {
+      const snapshot = user.toObject();
+      await User.collection.insertOne(snapshot);
+      res.status(400);
+      throw new Error("At least one active admin is required.");
+    }
+  }
+
   res.json({ success: true, message: "User removed" });
 });
