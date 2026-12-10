@@ -21,11 +21,25 @@ dotenv.config();
 const app = express();
 const clientUrl = process.env.CLIENT_URL || "http://localhost:5173";
 const isDevelopment = process.env.NODE_ENV !== "production";
+const isFrontendVercelOrigin = (origin) => {
+  try {
+    const url = new URL(origin);
+    return (
+      url.protocol === "https:" &&
+      url.port === "" &&
+      /^smart-travel-frontend(?:-[a-z0-9-]+)?\.vercel\.app$/i.test(
+        url.hostname
+      )
+    );
+  } catch {
+    return false;
+  }
+};
 
 app.use(
   cors({
     origin(origin, callback) {
-      if (!origin || origin === clientUrl) {
+      if (!origin || origin === clientUrl || isFrontendVercelOrigin(origin)) {
         return callback(null, true);
       }
 
