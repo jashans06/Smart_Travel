@@ -1,4 +1,7 @@
-import { NavLink, Outlet } from "react-router-dom";
+import { useEffect } from "react";
+import { NavLink, Outlet, useNavigate } from "react-router-dom";
+import { useAuth } from "../../../context/AuthContext";
+import { getMe } from "../../../services/authService";
 
 const tabs = [
   { to: "/dashboard/admin", label: "Overview", end: true },
@@ -11,6 +14,20 @@ const tabs = [
 ];
 
 const AdminLayout = () => {
+  const { updateUserData } = useAuth();
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    getMe()
+      .then((latestUser) => {
+        if (latestUser.role !== "admin") {
+          updateUserData({ role: latestUser.role });
+          navigate("/dashboard", { replace: true });
+        }
+      })
+      .catch(() => {});
+  }, [navigate, updateUserData]);
+
   return (
     <div>
       <h1 className="text-2xl font-display font-bold mb-1">Admin Panel</h1>

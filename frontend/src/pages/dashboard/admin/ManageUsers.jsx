@@ -6,8 +6,10 @@ import EmptyState from "../../../components/EmptyState";
 import ConfirmModal from "../../../components/ConfirmModal";
 import * as userService from "../../../services/userService";
 import { getErrorMessage } from "../../../services/api";
+import { useAuth } from "../../../context/AuthContext";
 
 const ManageUsers = () => {
+  const { user: currentUser } = useAuth();
   const [users, setUsers] = useState([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState("");
@@ -86,9 +88,15 @@ const ManageUsers = () => {
               </tr>
             </thead>
             <tbody>
-              {users.map((u) => (
+              {users.map((u) => {
+                const isCurrentUser = u._id === currentUser?._id;
+                const ownRowTitle = "You can't change or remove your own admin account";
+                return (
                 <tr key={u._id} className="border-b border-ink/5 last:border-0">
-                  <td className="p-4 font-semibold">{u.name}</td>
+                  <td className="p-4 font-semibold">
+                    {u.name}
+                    {isCurrentUser && <span className="badge ml-2 bg-coral-50 text-coral-700">You</span>}
+                  </td>
                   <td className="p-4 text-ink/60">{u.email}</td>
                   <td className="p-4">
                     <span className={`badge capitalize ${u.role === "admin" ? "bg-ocean-50 text-ocean-700" : "bg-sand-100 text-ink/60"}`}>{u.role}</span>
@@ -101,19 +109,20 @@ const ManageUsers = () => {
                   <td className="p-4 text-ink/40 text-xs">{new Date(u.createdAt).toLocaleDateString()}</td>
                   <td className="p-4">
                     <div className="flex items-center gap-2 justify-end">
-                      <button onClick={() => toggleRole(u)} title="Toggle admin role" className="w-8 h-8 rounded-full bg-ink/5 flex items-center justify-center hover:bg-ocean-50 hover:text-ocean-700">
+                      <button onClick={() => toggleRole(u)} disabled={isCurrentUser} title={isCurrentUser ? ownRowTitle : "Toggle admin role"} className="w-8 h-8 rounded-full bg-ink/5 flex items-center justify-center hover:bg-ocean-50 hover:text-ocean-700 disabled:opacity-40 disabled:cursor-not-allowed">
                         <FiShield size={14} />
                       </button>
-                      <button onClick={() => toggleActive(u)} title="Toggle active status" className="w-8 h-8 rounded-full bg-ink/5 flex items-center justify-center hover:bg-sand-100">
+                      <button onClick={() => toggleActive(u)} disabled={isCurrentUser} title={isCurrentUser ? ownRowTitle : "Toggle active status"} className="w-8 h-8 rounded-full bg-ink/5 flex items-center justify-center hover:bg-sand-100 disabled:opacity-40 disabled:cursor-not-allowed">
                         {u.isActive ? <FiSlash size={14} /> : <FiCheckCircle size={14} />}
                       </button>
-                      <button onClick={() => setDeleteTarget(u)} title="Delete user" className="w-8 h-8 rounded-full bg-ink/5 flex items-center justify-center hover:bg-coral-50 hover:text-coral-600">
+                      <button onClick={() => setDeleteTarget(u)} disabled={isCurrentUser} title={isCurrentUser ? ownRowTitle : "Delete user"} className="w-8 h-8 rounded-full bg-ink/5 flex items-center justify-center hover:bg-coral-50 hover:text-coral-600 disabled:opacity-40 disabled:cursor-not-allowed">
                         <FiTrash2 size={14} />
                       </button>
                     </div>
                   </td>
                 </tr>
-              ))}
+                );
+              })}
             </tbody>
           </table>
         </div>
