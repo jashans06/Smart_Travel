@@ -133,6 +133,7 @@ const ManageUsers = () => {
         title="Delete this user?"
         message={`This will permanently remove ${deleteTarget?.name}. This action cannot be undone.`}
         confirmLabel="Delete user"
+        busyLabel="Deleting user..."
         onConfirm={handleDelete}
         onCancel={() => setDeleteTarget(null)}
       />

@@ -1,7 +1,24 @@
+import { useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { FiAlertTriangle } from "react-icons/fi";
 
-const ConfirmModal = ({ open, title, message, confirmLabel = "Confirm", danger = true, onConfirm, onCancel }) => {
+const ConfirmModal = ({ open, title, message, confirmLabel = "Confirm", busyLabel = "Working...", danger = true, onConfirm, onCancel }) => {
+  const confirmInProgress = useRef(false);
+  const [confirming, setConfirming] = useState(false);
+
+  const handleConfirm = async () => {
+    if (confirmInProgress.current) return;
+
+    confirmInProgress.current = true;
+    setConfirming(true);
+    try {
+      await onConfirm();
+    } finally {
+      confirmInProgress.current = false;
+      setConfirming(false);
+    }
+  };
+
   return (
     <AnimatePresence>
       {open && (
@@ -10,7 +27,7 @@ const ConfirmModal = ({ open, title, message, confirmLabel = "Confirm", danger =
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          onClick={onCancel}
+          onClick={confirming ? undefined : onCancel}
         >
           <motion.div
             className="bg-white rounded-2xl shadow-soft max-w-sm w-full p-6"
@@ -25,12 +42,13 @@ const ConfirmModal = ({ open, title, message, confirmLabel = "Confirm", danger =
             <h3 className="text-lg font-bold text-ink mb-1">{title}</h3>
             <p className="text-sm text-ink/60 mb-6">{message}</p>
             <div className="flex gap-3">
-              <button onClick={onCancel} className="btn-outline flex-1">Cancel</button>
+              <button onClick={onCancel} disabled={confirming} className="btn-outline flex-1 disabled:opacity-50 disabled:cursor-not-allowed">Cancel</button>
               <button
-                onClick={onConfirm}
-                className={`btn flex-1 text-white ${danger ? "bg-coral-500 hover:bg-coral-600" : "bg-ocean-600 hover:bg-ocean-700"}`}
+                onClick={handleConfirm}
+                disabled={confirming}
+                className={`btn flex-1 text-white disabled:opacity-50 disabled:cursor-not-allowed ${danger ? "bg-coral-500 hover:bg-coral-600" : "bg-ocean-600 hover:bg-ocean-700"}`}
               >
-                {confirmLabel}
+                {confirming ? busyLabel : confirmLabel}
               </button>
             </div>
           </motion.div>
