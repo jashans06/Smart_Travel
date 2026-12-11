@@ -28,7 +28,7 @@ const isFrontendVercelOrigin = (origin) => {
     return (
       url.protocol === "https:" &&
       url.port === "" &&
-      /^smart-travel-frontend(?:-[a-z0-9-]+)?\.vercel\.app$/i.test(
+      /^(?:smart-travel|tripwiseai)-frontend(?:-[a-z0-9-]+)?\.vercel\.app$/i.test(
         url.hostname
       )
     );
@@ -73,7 +73,7 @@ if (process.env.NODE_ENV !== "production") {
 app.use("/uploads", express.static(uploadDir));
 
 app.get("/api/health", (req, res) => {
-  res.json({ success: true, message: "VoyageAI API is running" });
+  res.json({ success: true, message: "TripwiseAi API is running" });
 });
 
 app.use("/api", async (req, res, next) => {
@@ -101,7 +101,7 @@ app.use(errorHandler);
 if (!process.env.VERCEL) {
   const PORT = process.env.PORT || 5000;
   app.listen(PORT, () => {
-    console.log(`VoyageAI server running in ${process.env.NODE_ENV || "development"} mode on port ${PORT}`);
+    console.log(`TripwiseAi server running in ${process.env.NODE_ENV || "development"} mode on port ${PORT}`);
   });
 }
 

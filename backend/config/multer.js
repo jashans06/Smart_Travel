@@ -6,7 +6,7 @@ import { fileURLToPath } from "url";
 import mongoose from "mongoose";
 
 export const uploadDir = process.env.VERCEL
-  ? path.join(os.tmpdir(), "voyageai-uploads")
+  ? path.join(os.tmpdir(), "tripwiseai-uploads")
   : path.join(path.dirname(fileURLToPath(import.meta.url)), "../uploads");
 if (!fs.existsSync(uploadDir)) {
   fs.mkdirSync(uploadDir, { recursive: true });

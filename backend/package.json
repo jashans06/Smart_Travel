@@ -1,7 +1,7 @@
 {
-  "name": "voyageai-backend",
+  "name": "tripwiseai-backend",
   "version": "1.0.0",
-  "description": "VoyageAI - Smart Tour Booking with AI-Based Travel Recommendations (Backend API)",
+  "description": "TripwiseAi - Smart Tour Booking with AI-Based Travel Recommendations (Backend API)",
   "main": "server.js",
   "type": "module",
   "scripts": {

@@ -9,8 +9,11 @@ await connectDB();
 
 const run = async () => {
   try {
-    const adminEmail = process.env.ADMIN_EMAIL || "admin@voyageai.com";
-    const adminExists = await User.findOne({ email: adminEmail });
+    const adminEmail = process.env.ADMIN_EMAIL || "admin@tripwiseai.com";
+    const adminLookupEmails = process.env.ADMIN_EMAIL
+      ? [adminEmail]
+      : [adminEmail, "admin@voyageai.com"];
+    const adminExists = await User.findOne({ email: { $in: adminLookupEmails } });
     let admin = adminExists;
     const destinationImages = [
       "https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=1200&q=80",
@@ -21,7 +24,7 @@ const run = async () => {
 
     if (!adminExists) {
       admin = await User.create({
-        name: "VoyageAI Admin",
+        name: "TripwiseAi Admin",
         email: adminEmail,
         password: process.env.ADMIN_PASSWORD || "Admin@12345",
         role: "admin",

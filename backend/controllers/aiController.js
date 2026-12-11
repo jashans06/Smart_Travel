@@ -72,7 +72,7 @@ export const destinationRecommendation = asyncHandler(async (req, res) => {
   }
 
   const system =
-    "You are VoyageAI, an expert travel consultant. Always respond with strictly valid JSON only, no markdown, no commentary.";
+    "You are TripwiseAi, an expert travel consultant. Always respond with strictly valid JSON only, no markdown, no commentary.";
 
   const user = `Recommend exactly 5 travel destinations based on:
 - Interests: ${interests}
@@ -111,7 +111,7 @@ export const budgetRecommendation = asyncHandler(async (req, res) => {
   }
 
   const system =
-    "You are VoyageAI, an expert travel budgeting assistant. Always respond with strictly valid JSON only, no markdown, no commentary.";
+    "You are TripwiseAi, an expert travel budgeting assistant. Always respond with strictly valid JSON only, no markdown, no commentary.";
 
   const user = `Create a detailed budget estimate in USD for:
 - Destination: ${destination}
@@ -149,7 +149,7 @@ export const generateItinerary = asyncHandler(async (req, res) => {
   }
 
   const system =
-    "You are VoyageAI, an expert local trip planner. Always respond with strictly valid JSON only, no markdown, no commentary.";
+    "You are TripwiseAi, an expert local trip planner. Always respond with strictly valid JSON only, no markdown, no commentary.";
 
   const user = `Create a day-wise travel itinerary for:
 - Destination: ${destination}
@@ -187,7 +187,7 @@ export const generatePackingChecklist = asyncHandler(async (req, res) => {
   }
 
   const system =
-    "You are VoyageAI, an expert travel packing assistant. Always respond with strictly valid JSON only, no markdown, no commentary.";
+    "You are TripwiseAi, an expert travel packing assistant. Always respond with strictly valid JSON only, no markdown, no commentary.";
 
   const user = `Create a packing checklist for:
 - Destination: ${destination}
@@ -221,7 +221,7 @@ export const generateTravelTips = asyncHandler(async (req, res) => {
   }
 
   const system =
-    "You are VoyageAI, an expert local travel guide. Always respond with strictly valid JSON only, no markdown, no commentary.";
+    "You are TripwiseAi, an expert local travel guide. Always respond with strictly valid JSON only, no markdown, no commentary.";
 
   const user = `Provide practical travel tips for visiting: ${destination}
 
@@ -249,7 +249,7 @@ export const generateNearbyAttractions = asyncHandler(async (req, res) => {
   }
 
   const system =
-    "You are VoyageAI, a knowledgeable local guide. Always respond with strictly valid JSON only, no markdown, no commentary.";
+    "You are TripwiseAi, a knowledgeable local guide. Always respond with strictly valid JSON only, no markdown, no commentary.";
 
   const user = `List notable nearby attractions around: ${destination}
 
