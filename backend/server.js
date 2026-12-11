@@ -28,7 +28,7 @@ const isFrontendVercelOrigin = (origin) => {
     return (
       url.protocol === "https:" &&
       url.port === "" &&
-      /^(?:smart-travel|tripwiseai)-frontend(?:-[a-z0-9-]+)?\.vercel\.app$/i.test(
+      /^(?:smart-travel-frontend|tripwiseai(?:-frontend)?|trippwiseai)(?:-[a-z0-9-]+)?\.vercel\.app$/i.test(
         url.hostname
       )
     );
