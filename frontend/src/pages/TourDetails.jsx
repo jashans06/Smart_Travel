@@ -36,7 +36,9 @@ const TourDetails = () => {
         setTour(data.tour);
         setReviews(data.reviews);
       } catch (err) {
-        setError("Tour not found");
+        const message = getErrorMessage(err);
+        setError(message);
+        toast.error(message);
       } finally {
         setLoading(false);
       }
@@ -76,13 +78,13 @@ const TourDetails = () => {
     try {
       await userService.toggleFavorite(tour._id);
       toast.success("Favorites updated");
-    } catch {
-      toast.error("Could not update favorites");
+    } catch (err) {
+      toast.error(getErrorMessage(err));
     }
   };
 
   if (loading) return <Loader full />;
-  if (error || !tour) return <EmptyState title="Tour not found" />;
+  if (error || !tour) return <EmptyState title="Unable to load tour" message={error} />;
 
   const price = tour.discountPrice > 0 ? tour.discountPrice : tour.price;
   const tabs = [

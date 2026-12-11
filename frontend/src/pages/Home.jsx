@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { FiCompass, FiCpu, FiShield, FiArrowRight, FiMapPin } from "react-icons/fi";
+import toast from "react-hot-toast";
 import HeroSearchBar from "../components/HeroSearchBar";
 import DestinationCard from "../components/DestinationCard";
 import TourCard from "../components/TourCard";
@@ -9,6 +10,7 @@ import Loader from "../components/Loader";
 import useDocumentTitle from "../hooks/useDocumentTitle";
 import * as destinationService from "../services/destinationService";
 import * as tourService from "../services/tourService";
+import { getErrorMessage } from "../services/api";
 
 const stats = [
   { value: "120+", label: "Destinations" },
@@ -51,7 +53,7 @@ const Home = () => {
         setDestinations(destRes.data);
         setTours(tourRes.data);
       } catch (error) {
-        console.error(error);
+        toast.error(getErrorMessage(error));
       } finally {
         setLoading(false);
       }
@@ -205,7 +207,7 @@ const Home = () => {
 
       {/* AI Planner CTA */}
       <section className="container-app pb-24">
-        <div className="relative rounded-xl2 overflow-hidden bg-sunset-gradient p-12 lg:p-16 text-center">
+        <div className="relative rounded-xl2 overflow-hidden bg-sunset-gradient p-6 sm:p-12 lg:p-16 text-center">
           <div className="absolute inset-0 bg-glass-shine" />
           <div className="relative">
             <FiCpu className="mx-auto text-white mb-4" size={36} />

@@ -73,7 +73,7 @@ const AIPlanner = () => {
           ))}
         </div>
 
-        <div className="grid lg:grid-cols-[380px_1fr] gap-8">
+        <div className="grid lg:grid-cols-[minmax(0,380px)_minmax(0,1fr)] gap-8">
           <div className="card p-6 h-fit">
             {activeTool === "destination" && (
               <form onSubmit={(e) => { e.preventDefault(); runTool(aiService.getDestinationRecommendation, destForm); }} className="space-y-4">
@@ -92,7 +92,7 @@ const AIPlanner = () => {
                     <option value="friends">Friends group</option>
                   </select>
                 </div>
-                <div className="grid grid-cols-2 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
                     <label className="label">Budget level</label>
                     <select value={destForm.budgetLevel} onChange={(e) => setDestForm({ ...destForm, budgetLevel: e.target.value })} className="input-field">
@@ -153,7 +153,7 @@ const AIPlanner = () => {
                   <label className="label">Destination</label>
                   <input required value={packingForm.destination} onChange={(e) => setPackingForm({ ...packingForm, destination: e.target.value })} placeholder="e.g. Swiss Alps" className="input-field" />
                 </div>
-                <div className="grid grid-cols-2 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
                     <label className="label">Season</label>
                     <input value={packingForm.season} onChange={(e) => setPackingForm({ ...packingForm, season: e.target.value })} placeholder="e.g. Winter" className="input-field" />

@@ -21,7 +21,7 @@ const ManageUsers = () => {
       const data = await userService.getUsers({ search });
       setUsers(data);
     } catch (error) {
-      console.error(error);
+      toast.error(getErrorMessage(error));
     } finally {
       setLoading(false);
     }

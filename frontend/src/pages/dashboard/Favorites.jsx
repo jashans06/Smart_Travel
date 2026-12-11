@@ -1,9 +1,11 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import toast from "react-hot-toast";
 import Loader from "../../components/Loader";
 import EmptyState from "../../components/EmptyState";
 import TourCard from "../../components/TourCard";
 import * as userService from "../../services/userService";
+import { getErrorMessage } from "../../services/api";
 
 const Favorites = () => {
   const [favorites, setFavorites] = useState([]);
@@ -15,7 +17,7 @@ const Favorites = () => {
       const data = await userService.getFavorites();
       setFavorites(data);
     } catch (error) {
-      console.error(error);
+      toast.error(getErrorMessage(error));
     } finally {
       setLoading(false);
     }

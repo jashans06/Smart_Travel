@@ -1,11 +1,13 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import toast from "react-hot-toast";
 import { FiBookOpen, FiHeart, FiCompass, FiArrowRight } from "react-icons/fi";
 import Loader from "../../components/Loader";
 import SafeImage from "../../components/SafeImage";
 import { useAuth } from "../../context/AuthContext";
 import * as bookingService from "../../services/bookingService";
 import * as userService from "../../services/userService";
+import { getErrorMessage } from "../../services/api";
 
 const Overview = () => {
   const { user } = useAuth();
@@ -20,7 +22,7 @@ const Overview = () => {
         setBookings(b);
         setFavorites(f);
       } catch (error) {
-        console.error(error);
+        toast.error(getErrorMessage(error));
       } finally {
         setLoading(false);
       }

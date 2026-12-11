@@ -16,13 +16,13 @@ const Dashboard = () => {
 
   return (
     <div className="container-app py-12">
-      <div className="grid lg:grid-cols-[260px_1fr] gap-8">
+      <div className="grid lg:grid-cols-[260px_minmax(0,1fr)] gap-8">
         <aside className="card p-6 h-fit">
           <div className="flex items-center gap-3 mb-6 px-2">
             <div className="w-11 h-11 rounded-full bg-ocean-gradient text-white flex items-center justify-center font-bold overflow-hidden">
               {user?.avatar ? <img src={user.avatar} alt="" className="w-full h-full object-cover" /> : user?.name?.charAt(0).toUpperCase()}
             </div>
-            <div>
+            <div className="min-w-0">
               <p className="font-semibold text-sm">{user?.name}</p>
               <p className="text-xs text-ink/40 capitalize">{user?.role}</p>
             </div>

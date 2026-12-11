@@ -39,7 +39,7 @@ const ManageTours = () => {
       setTours(tourRes.data);
       setDestinations(destRes.data);
     } catch (error) {
-      console.error(error);
+      toast.error(getErrorMessage(error));
     } finally {
       setLoading(false);
     }

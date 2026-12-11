@@ -58,7 +58,7 @@ function App() {
       />
       <Navbar />
 
-      <main className="flex-1">
+      <main className="flex-1 min-w-0">
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/destinations" element={<Destinations />} />

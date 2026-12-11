@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { FiSearch } from "react-icons/fi";
+import toast from "react-hot-toast";
 import DestinationCard from "../components/DestinationCard";
 import Loader from "../components/Loader";
 import EmptyState from "../components/EmptyState";
@@ -8,6 +9,7 @@ import Pagination from "../components/Pagination";
 import useDocumentTitle from "../hooks/useDocumentTitle";
 import useDebounce from "../hooks/useDebounce";
 import * as destinationService from "../services/destinationService";
+import { getErrorMessage } from "../services/api";
 
 const continents = ["Asia", "Europe", "Africa", "North America", "South America", "Australia", "Antarctica"];
 
@@ -36,7 +38,7 @@ const Destinations = () => {
         });
         setResult(res);
       } catch (error) {
-        console.error(error);
+        toast.error(getErrorMessage(error));
       } finally {
         setLoading(false);
       }
@@ -53,7 +55,7 @@ const Destinations = () => {
       </div>
 
       <div className="flex flex-wrap gap-3 items-center justify-between mb-10 card p-4">
-        <div className="flex items-center gap-2 flex-1 min-w-[220px]">
+        <div className="flex items-center gap-2 flex-1 min-w-0 sm:min-w-[220px]">
           <FiSearch className="text-ink/40" />
           <input
             value={search}

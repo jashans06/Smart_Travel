@@ -2,6 +2,8 @@ import { useEffect } from "react";
 import { NavLink, Outlet, useNavigate } from "react-router-dom";
 import { useAuth } from "../../../context/AuthContext";
 import { getMe } from "../../../services/authService";
+import toast from "react-hot-toast";
+import { getErrorMessage } from "../../../services/api";
 
 const tabs = [
   { to: "/dashboard/admin", label: "Overview", end: true },
@@ -25,7 +27,9 @@ const AdminLayout = () => {
           navigate("/dashboard", { replace: true });
         }
       })
-      .catch(() => {});
+      .catch((error) => {
+        toast.error(getErrorMessage(error));
+      });
   }, [navigate, updateUserData]);
 
   return (

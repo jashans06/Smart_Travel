@@ -26,7 +26,7 @@ const ManageBookings = () => {
       const data = await bookingService.getAllBookings(filter ? { status: filter } : {});
       setBookings(data);
     } catch (error) {
-      console.error(error);
+      toast.error(getErrorMessage(error));
     } finally {
       setLoading(false);
     }
@@ -58,7 +58,7 @@ const ManageBookings = () => {
 
   return (
     <div>
-      <div className="flex gap-2 mb-6">
+      <div className="flex flex-wrap gap-2 mb-6">
         <button onClick={() => setFilter("")} className={`px-3 py-1.5 rounded-full text-xs font-semibold ${!filter ? "bg-ocean-700 text-white" : "bg-white text-ink/50"}`}>All</button>
         {statuses.map((s) => (
           <button key={s} onClick={() => setFilter(s)} className={`px-3 py-1.5 rounded-full text-xs font-semibold capitalize ${filter === s ? "bg-ocean-700 text-white" : "bg-white text-ink/50"}`}>{s}</button>

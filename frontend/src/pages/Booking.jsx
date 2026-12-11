@@ -36,7 +36,9 @@ const Booking = () => {
         const data = await tourService.getTourBySlug(slug);
         setTour(data.tour);
       } catch (err) {
-        setError("Tour not found");
+        const message = getErrorMessage(err);
+        setError(message);
+        toast.error(message);
       } finally {
         setLoading(false);
       }
@@ -67,7 +69,7 @@ const Booking = () => {
   };
 
   if (loading) return <Loader full />;
-  if (error || !tour) return <EmptyState title="Tour not found" />;
+  if (error || !tour) return <EmptyState title="Unable to load tour" message={error} />;
 
   const unitPrice = tour.discountPrice > 0 ? tour.discountPrice : tour.price;
   const total = unitPrice * Number(form.numOfTravelers || 1);

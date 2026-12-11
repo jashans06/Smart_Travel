@@ -6,6 +6,7 @@ import { useAuth } from "../context/AuthContext";
 import { useState } from "react";
 import toast from "react-hot-toast";
 import * as userService from "../services/userService";
+import { getErrorMessage } from "../services/api";
 import SafeImage from "./SafeImage";
 
 const TourCard = ({ tour, favorited = false, onFavoriteChange = () => {} }) => {
@@ -25,8 +26,8 @@ const TourCard = ({ tour, favorited = false, onFavoriteChange = () => {} }) => {
       setIsFav((v) => !v);
       onFavoriteChange(tour._id, !isFav);
       toast.success(isFav ? "Removed from favorites" : "Added to favorites");
-    } catch {
-      toast.error("Could not update favorites");
+    } catch (error) {
+      toast.error(getErrorMessage(error));
     } finally {
       setBusy(false);
     }

@@ -9,6 +9,7 @@ import * as destinationService from "../../../services/destinationService";
 import { getErrorMessage } from "../../../services/api";
 
 const continents = ["Asia", "Europe", "Africa", "North America", "South America", "Australia", "Antarctica"];
+const MAX_COVER_IMAGE_SIZE = 4 * 1024 * 1024;
 
 const emptyForm = {
   name: "", country: "", continent: "Asia", description: "", shortDescription: "",
@@ -31,7 +32,7 @@ const ManageDestinations = () => {
       const res = await destinationService.getDestinations({ limit: 100 });
       setDestinations(res.data);
     } catch (error) {
-      console.error(error);
+      toast.error(getErrorMessage(error));
     } finally {
       setLoading(false);
     }
@@ -83,6 +84,18 @@ const ManageDestinations = () => {
     } finally {
       setSubmitting(false);
     }
+  };
+
+  const handleCoverImageChange = (e) => {
+    const file = e.target.files?.[0] || null;
+    if (file && file.size > MAX_COVER_IMAGE_SIZE) {
+      e.target.value = "";
+      setCoverImage(null);
+      toast.error("Cover images must be 4 MB or smaller.");
+      return;
+    }
+
+    setCoverImage(file);
   };
 
   const handleDelete = async () => {
@@ -178,7 +191,8 @@ const ManageDestinations = () => {
               </div>
               <div>
                 <label className="label">Cover image</label>
-                <input type="file" accept="image/*" onChange={(e) => setCoverImage(e.target.files[0])} className="input-field" />
+                <input type="file" accept="image/*" onChange={handleCoverImageChange} className="input-field" />
+                <p className="text-xs text-ink/50 mt-1">Maximum file size: 4 MB</p>
               </div>
               <label className="flex items-center gap-2 text-sm">
                 <input type="checkbox" checked={form.isFeatured} onChange={(e) => setForm({ ...form, isFeatured: e.target.checked })} className="accent-coral-500" />

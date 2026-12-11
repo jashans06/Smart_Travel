@@ -19,7 +19,7 @@ const ManageReviews = () => {
       const data = await reviewService.getAllReviews();
       setReviews(data);
     } catch (error) {
-      console.error(error);
+      toast.error(getErrorMessage(error));
     } finally {
       setLoading(false);
     }

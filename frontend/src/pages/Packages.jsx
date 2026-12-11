@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { FiSearch, FiSliders, FiX } from "react-icons/fi";
+import toast from "react-hot-toast";
 import TourCard from "../components/TourCard";
 import FilterSidebar from "../components/FilterSidebar";
 import Loader from "../components/Loader";
@@ -9,6 +10,7 @@ import Pagination from "../components/Pagination";
 import useDocumentTitle from "../hooks/useDocumentTitle";
 import useDebounce from "../hooks/useDebounce";
 import * as tourService from "../services/tourService";
+import { getErrorMessage } from "../services/api";
 
 const Packages = () => {
   useDocumentTitle("Tour Packages");
@@ -38,7 +40,7 @@ const Packages = () => {
         });
         setResult(res);
       } catch (error) {
-        console.error(error);
+        toast.error(getErrorMessage(error));
       } finally {
         setLoading(false);
       }
@@ -90,7 +92,7 @@ const Packages = () => {
         </button>
       </div>
 
-      <div className="grid lg:grid-cols-[280px_1fr] gap-8">
+      <div className="grid lg:grid-cols-[280px_minmax(0,1fr)] gap-8">
         <div className="hidden lg:block">
           <FilterSidebar
             filters={filters}
@@ -121,7 +123,7 @@ const Packages = () => {
           </div>
         )}
 
-        <div>
+        <div className="min-w-0">
           {loading ? (
             <Loader full />
           ) : result.data.length === 0 ? (

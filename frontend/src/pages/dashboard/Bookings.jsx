@@ -28,7 +28,7 @@ const Bookings = () => {
       const data = await bookingService.getMyBookings();
       setBookings(data);
     } catch (error) {
-      console.error(error);
+      toast.error(getErrorMessage(error));
     } finally {
       setLoading(false);
     }
@@ -57,7 +57,7 @@ const Bookings = () => {
     <div>
       <div className="flex items-center justify-between mb-6 flex-wrap gap-3">
         <h1 className="text-2xl font-display font-bold">My Bookings</h1>
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2">
           {["all", "pending", "confirmed", "completed", "cancelled"].map((f) => (
             <button
               key={f}

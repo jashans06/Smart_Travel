@@ -1,16 +1,20 @@
 import { useEffect, useState } from "react";
+import toast from "react-hot-toast";
 import { FiUsers, FiMap, FiPackage, FiBookOpen, FiStar } from "react-icons/fi";
 import { FaRupeeSign } from "react-icons/fa";
 import Loader from "../../../components/Loader";
+import EmptyState from "../../../components/EmptyState";
 import * as userService from "../../../services/userService";
 import * as tourService from "../../../services/tourService";
 import * as destinationService from "../../../services/destinationService";
 import * as bookingService from "../../../services/bookingService";
 import * as reviewService from "../../../services/reviewService";
+import { getErrorMessage } from "../../../services/api";
 
 const AdminOverview = () => {
   const [stats, setStats] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [failed, setFailed] = useState(false);
 
   useEffect(() => {
     const load = async () => {
@@ -36,7 +40,8 @@ const AdminOverview = () => {
           revenue,
         });
       } catch (error) {
-        console.error(error);
+        setFailed(true);
+        toast.error(getErrorMessage(error));
       } finally {
         setLoading(false);
       }
@@ -44,7 +49,10 @@ const AdminOverview = () => {
     load();
   }, []);
 
-  if (loading || !stats) return <Loader full />;
+  if (loading) return <Loader full />;
+  if (failed || !stats) {
+    return <EmptyState title="Unable to load the dashboard" message="Please try again in a moment." />;
+  }
 
   const cards = [
     { label: "Total Users", value: stats.users, icon: FiUsers, color: "bg-ocean-50 text-ocean-700" },

@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useParams, Link } from "react-router-dom";
 import { FiMapPin, FiCalendar, FiTag } from "react-icons/fi";
 import { FaRupeeSign } from "react-icons/fa";
+import toast from "react-hot-toast";
 import RatingStars from "../components/RatingStars";
 import TourCard from "../components/TourCard";
 import SafeImage from "../components/SafeImage";
@@ -9,6 +10,7 @@ import Loader from "../components/Loader";
 import EmptyState from "../components/EmptyState";
 import useDocumentTitle from "../hooks/useDocumentTitle";
 import * as destinationService from "../services/destinationService";
+import { getErrorMessage } from "../services/api";
 
 const DestinationDetails = () => {
   const { slug } = useParams();
@@ -27,7 +29,9 @@ const DestinationDetails = () => {
         setDestination(data.destination);
         setTours(data.tours);
       } catch (err) {
-        setError("Destination not found");
+        const message = getErrorMessage(err);
+        setError(message);
+        toast.error(message);
       } finally {
         setLoading(false);
       }
@@ -36,7 +40,7 @@ const DestinationDetails = () => {
   }, [slug]);
 
   if (loading) return <Loader full />;
-  if (error || !destination) return <EmptyState title="Destination not found" />;
+  if (error || !destination) return <EmptyState title="Unable to load destination" message={error} />;
 
   return (
     <div>

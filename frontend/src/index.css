@@ -10,6 +10,16 @@
     @apply font-body text-ink bg-sand-50 antialiased;
   }
 
+  #root,
+  main {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .grid > * {
+    min-width: 0;
+  }
+
   h1, h2, h3, h4 {
     @apply font-display;
   }
@@ -67,6 +77,7 @@
 
   .container-app {
     @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+    width: 100%;
   }
 
   .badge {

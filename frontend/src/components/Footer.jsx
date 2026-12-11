@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { FiInstagram, FiTwitter, FiFacebook, FiMapPin, FiMail, FiPhone } from "react-icons/fi";
+import { FiInstagram, FiTwitter, FiFacebook, FiMail, FiPhone } from "react-icons/fi";
 
 const Footer = () => {
   return (
@@ -37,17 +37,14 @@ const Footer = () => {
           <ul className="space-y-3 text-sm text-white/50">
             <li><Link to="/contact" className="hover:text-coral-400">Contact Us</Link></li>
             <li><Link to="/dashboard/bookings" className="hover:text-coral-400">My Bookings</Link></li>
-            <li><a href="#" className="hover:text-coral-400">Terms of Service</a></li>
-            <li><a href="#" className="hover:text-coral-400">Privacy Policy</a></li>
           </ul>
         </div>
 
         <div>
           <h4 className="font-semibold mb-4 text-sm uppercase tracking-wider text-white/70">Contact</h4>
           <ul className="space-y-3 text-sm text-white/50">
-            <li className="flex items-center gap-2"><FiMapPin size={15} /> 128 Journey Lane, San Francisco, CA</li>
             <li className="flex items-center gap-2"><FiMail size={15} /> hello@voyageai.com</li>
-            <li className="flex items-center gap-2"><FiPhone size={15} /> +1 (555) 019-2837</li>
+            <li className="flex items-center gap-2"><FiPhone size={15} /> +91 65456 46534</li>
           </ul>
         </div>
       </div>
@@ -55,7 +52,7 @@ const Footer = () => {
       <div className="border-t border-white/10">
         <div className="container-app py-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-white/40">
           <p>© {new Date().getFullYear()} VoyageAI. All rights reserved.</p>
-          <p>Built with React, Node.js, MongoDB &amp; OpenAI</p>
+          <p>Built with React, Node.js, MongoDB &amp; Gemini</p>
         </div>
       </div>
     </footer>
