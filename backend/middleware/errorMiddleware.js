@@ -27,6 +27,11 @@ export const errorHandler = (err, req, res, next) => {
       .join(", ");
   }
 
+  if (err.code === "LIMIT_FILE_SIZE") {
+    statusCode = 413;
+    message = "Image files must be 4 MB or smaller";
+  }
+
   res.status(statusCode).json({
     success: false,
     message,

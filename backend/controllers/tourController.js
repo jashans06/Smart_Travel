@@ -1,6 +1,7 @@
 import asyncHandler from "../middleware/asyncHandler.js";
 import Tour from "../models/Tour.js";
 import Review from "../models/Review.js";
+import getUploadPath from "../utils/uploadPath.js";
 
 // @desc    Get all tours with search/filter/sort/pagination
 // @route   GET /api/tours
@@ -101,7 +102,7 @@ export const createTour = asyncHandler(async (req, res) => {
   const payload = { ...req.body, createdBy: req.user._id };
 
   if (req.files && req.files.length > 0) {
-    payload.images = req.files.map((f) => `/uploads/${f.filename}`);
+    payload.images = req.files.map(getUploadPath);
     payload.coverImage = payload.images[0];
   }
 
@@ -133,7 +134,7 @@ export const updateTour = asyncHandler(async (req, res) => {
   const updates = { ...req.body };
 
   if (req.files && req.files.length > 0) {
-    updates.images = req.files.map((f) => `/uploads/${f.filename}`);
+    updates.images = req.files.map(getUploadPath);
     updates.coverImage = updates.images[0];
   }
 

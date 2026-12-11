@@ -1,6 +1,7 @@
 import asyncHandler from "../middleware/asyncHandler.js";
 import User from "../models/User.js";
 import generateToken from "../utils/generateToken.js";
+import getUploadPath from "../utils/uploadPath.js";
 
 // @desc    Update logged-in user's profile
 // @route   PUT /api/users/profile
@@ -26,7 +27,7 @@ export const updateProfile = asyncHandler(async (req, res) => {
   }
 
   if (req.file) {
-    user.avatar = `/uploads/${req.file.filename}`;
+    user.avatar = getUploadPath(req.file);
   }
 
   if (req.body.password) {

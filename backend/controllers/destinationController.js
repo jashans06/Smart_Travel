@@ -1,6 +1,7 @@
 import asyncHandler from "../middleware/asyncHandler.js";
 import Destination from "../models/Destination.js";
 import Tour from "../models/Tour.js";
+import getUploadPath from "../utils/uploadPath.js";
 
 // @desc    Get all destinations (with filters)
 // @route   GET /api/destinations
@@ -65,7 +66,7 @@ export const createDestination = asyncHandler(async (req, res) => {
   const payload = { ...req.body, createdBy: req.user._id };
 
   if (req.file) {
-    payload.coverImage = `/uploads/${req.file.filename}`;
+    payload.coverImage = getUploadPath(req.file);
   }
 
   if (typeof payload.tags === "string") {
@@ -93,7 +94,7 @@ export const updateDestination = asyncHandler(async (req, res) => {
   const updates = { ...req.body };
 
   if (req.file) {
-    updates.coverImage = `/uploads/${req.file.filename}`;
+    updates.coverImage = getUploadPath(req.file);
   }
   if (typeof updates.tags === "string") {
     updates.tags = updates.tags.split(",").map((t) => t.trim());
