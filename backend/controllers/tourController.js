@@ -25,8 +25,14 @@ export const getTours = asyncHandler(async (req, res) => {
   if (search) {
     query.$text = { $search: search };
   }
-  if (category) query.category = category;
-  if (difficulty) query.difficulty = difficulty;
+  if (category) {
+    const categories = (Array.isArray(category) ? category : category.split(",")).filter(Boolean);
+    if (categories.length) query.category = { $in: categories };
+  }
+  if (difficulty) {
+    const difficulties = (Array.isArray(difficulty) ? difficulty : difficulty.split(",")).filter(Boolean);
+    if (difficulties.length) query.difficulty = { $in: difficulties };
+  }
   if (destination) query.destination = destination;
   if (featured === "true") query.isFeatured = true;
 
