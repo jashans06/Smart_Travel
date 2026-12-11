@@ -1,4 +1,5 @@
 import axios from "axios";
+import { clearStoredUser, getStoredUser } from "./authStorage";
 
 const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000/api";
 const API_ORIGIN = new URL(API_URL, globalThis.location?.origin || "http://localhost").origin;
@@ -78,7 +79,7 @@ const api = axios.create({
 });
 
 api.interceptors.request.use((config) => {
-  const stored = localStorage.getItem("voyageai_user");
+  const stored = getStoredUser();
   if (stored) {
     const user = JSON.parse(stored);
     if (user?.token) {
@@ -92,7 +93,7 @@ api.interceptors.response.use(
   (response) => response,
   (error) => {
     if (error.response?.status === 401) {
-      localStorage.removeItem("voyageai_user");
+      clearStoredUser();
     }
     return Promise.reject(error);
   }

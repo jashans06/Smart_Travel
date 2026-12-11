@@ -16,12 +16,12 @@ const About = () => {
     <div>
       <section className="bg-ocean-gradient py-24 text-center text-white">
         <div className="container-app">
-          <span className="section-eyebrow text-coral-300 justify-center mb-3">About VoyageAI</span>
+          <span className="section-eyebrow text-coral-300 justify-center mb-3">About TripwiseAi</span>
           <h1 className="text-4xl sm:text-5xl font-display font-bold mb-5 text-balance">
             Making travel planning effortless, one journey at a time
           </h1>
           <p className="text-white/70 max-w-2xl mx-auto">
-            VoyageAI blends curated tour packages with AI-powered recommendations to help travelers
+            TripwiseAi blends curated tour packages with AI-powered recommendations to help travelers
             discover, plan and book unforgettable trips — without the usual guesswork.
           </p>
         </div>
@@ -39,12 +39,12 @@ const About = () => {
         <div>
           <h2 className="text-3xl font-display font-bold mb-4">Our story</h2>
           <p className="text-ink/60 leading-relaxed mb-4">
-            VoyageAI was founded on a simple idea: travel planning shouldn't take longer than the
+            TripwiseAi was founded on a simple idea: travel planning shouldn't take longer than the
             trip itself. We started with a small collection of hand-picked tours and grew into a
             platform that pairs real travel expertise with artificial intelligence.
           </p>
           <p className="text-ink/60 leading-relaxed">
-            Today, thousands of travelers use VoyageAI to discover new destinations, generate
+            Today, thousands of travelers use TripwiseAi to discover new destinations, generate
             personalized itineraries, and book with confidence — backed by transparent pricing and
             responsive support.
           </p>

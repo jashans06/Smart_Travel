@@ -66,9 +66,9 @@ const Navbar = () => {
       <nav className="container-app flex items-center justify-between h-20">
         <Link to="/" className="flex items-center gap-2 z-10" onClick={() => setOpen(false)}>
           <div className="w-9 h-9 rounded-xl bg-sunset-gradient flex items-center justify-center text-white font-display font-bold text-lg shadow-glow">
-            V
+            T
           </div>
-          <span className="font-display font-bold text-xl tracking-tight text-ink">VoyageAI</span>
+          <span className="font-display font-bold text-xl tracking-tight text-ink">TripwiseAi</span>
         </Link>
 
         <div className="hidden lg:flex items-center gap-1">

@@ -205,7 +205,7 @@ const AIPlanner = () => {
               {loading && (
                 <motion.div key="loading" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="card p-16 flex flex-col items-center justify-center text-center">
                   <FiLoader className="animate-spin text-coral-500 mb-4" size={32} />
-                  <p className="text-ink/50 text-sm">VoyageAI is thinking...</p>
+                  <p className="text-ink/50 text-sm">TripwiseAi is thinking...</p>
                 </motion.div>
               )}
 

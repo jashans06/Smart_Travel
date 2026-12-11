@@ -39,7 +39,7 @@ const Register = () => {
         <div className="text-center mb-8">
           <div className="w-12 h-12 rounded-xl bg-sunset-gradient flex items-center justify-center text-white font-display font-bold text-xl mx-auto mb-4">V</div>
           <h1 className="text-2xl font-display font-bold">Create your account</h1>
-          <p className="text-ink/50 text-sm mt-1">Join VoyageAI and start planning smarter trips.</p>
+          <p className="text-ink/50 text-sm mt-1">Join TripwiseAi and start planning smarter trips.</p>
         </div>
 
         {error && <p className="text-sm text-coral-600 bg-coral-50 rounded-xl px-4 py-3 mb-5">{error}</p>}

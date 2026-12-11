@@ -7,8 +7,8 @@ const Footer = () => {
       <div className="container-app py-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
         <div>
           <div className="flex items-center gap-2 mb-4">
-            <div className="w-9 h-9 rounded-xl bg-sunset-gradient flex items-center justify-center font-display font-bold text-lg">V</div>
-            <span className="font-display font-bold text-xl">VoyageAI</span>
+            <div className="w-9 h-9 rounded-xl bg-sunset-gradient flex items-center justify-center font-display font-bold text-lg">T</div>
+            <span className="font-display font-bold text-xl">TripwiseAi</span>
           </div>
           <p className="text-white/50 text-sm leading-relaxed">
             Smart tour booking powered by AI. Discover destinations, plan itineraries, and book unforgettable journeys.
@@ -43,7 +43,7 @@ const Footer = () => {
         <div>
           <h4 className="font-semibold mb-4 text-sm uppercase tracking-wider text-white/70">Contact</h4>
           <ul className="space-y-3 text-sm text-white/50">
-            <li className="flex items-center gap-2"><FiMail size={15} /> hello@voyageai.com</li>
+            <li className="flex items-center gap-2"><FiMail size={15} /> hello@tripwiseai.com</li>
             <li className="flex items-center gap-2"><FiPhone size={15} /> +91 65456 46534</li>
           </ul>
         </div>
@@ -51,7 +51,7 @@ const Footer = () => {
 
       <div className="border-t border-white/10">
         <div className="container-app py-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-white/40">
-          <p>© {new Date().getFullYear()} VoyageAI. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} TripwiseAi. All rights reserved.</p>
           <p>Built with React, Node.js, MongoDB &amp; Gemini</p>
         </div>
       </div>

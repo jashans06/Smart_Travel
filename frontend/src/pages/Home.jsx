@@ -88,7 +88,7 @@ const Home = () => {
               Journeys planned by you, <span className="text-coral-300">perfected</span> by AI
             </h1>
             <p className="text-white/70 text-lg mb-8 max-w-lg">
-              Discover handpicked destinations, book curated tours, and let VoyageAI craft your
+              Discover handpicked destinations, book curated tours, and let TripwiseAi craft your
               ideal itinerary, budget and packing list in seconds.
             </p>
             <HeroSearchBar />
@@ -132,7 +132,7 @@ const Home = () => {
       {/* Features */}
       <section className="container-app py-24">
         <div className="text-center max-w-2xl mx-auto mb-14">
-          <span className="section-eyebrow justify-center">Why VoyageAI</span>
+          <span className="section-eyebrow justify-center">Why TripwiseAi</span>
           <h2 className="text-3xl sm:text-4xl font-display font-bold mt-3 text-balance">
             Everything you need for your next journey
           </h2>
