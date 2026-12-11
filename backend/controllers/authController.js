@@ -7,19 +7,20 @@ import generateToken from "../utils/generateToken.js";
 // @access  Public
 export const registerUser = asyncHandler(async (req, res) => {
   const { name, email, password, phone } = req.body;
+  const normalizedEmail = typeof email === "string" ? email.trim().toLowerCase() : "";
 
-  if (!name || !email || !password) {
+  if (!name || !normalizedEmail || !password) {
     res.status(400);
     throw new Error("Please provide name, email and password");
   }
 
-  const userExists = await User.findOne({ email });
+  const userExists = await User.findOne({ email: normalizedEmail });
   if (userExists) {
     res.status(400);
     throw new Error("A user with this email already exists");
   }
 
-  const user = await User.create({ name, email, password, phone });
+  const user = await User.create({ name, email: normalizedEmail, password, phone });
 
   res.status(201).json({
     success: true,
@@ -40,13 +41,14 @@ export const registerUser = asyncHandler(async (req, res) => {
 // @access  Public
 export const loginUser = asyncHandler(async (req, res) => {
   const { email, password } = req.body;
+  const normalizedEmail = typeof email === "string" ? email.trim().toLowerCase() : "";
 
-  if (!email || !password) {
+  if (!normalizedEmail || !password) {
     res.status(400);
     throw new Error("Please provide email and password");
   }
 
-  const user = await User.findOne({ email }).select("+password");
+  const user = await User.findOne({ email: normalizedEmail }).select("+password");
 
   if (!user || !(await user.matchPassword(password))) {
     res.status(401);
