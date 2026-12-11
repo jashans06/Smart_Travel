@@ -1,6 +1,6 @@
 import { useState } from "react";
 import toast from "react-hot-toast";
-import { FiMapPin, FiMail, FiPhone, FiSend, FiLoader } from "react-icons/fi";
+import { FiMail, FiPhone, FiSend, FiLoader } from "react-icons/fi";
 import useDocumentTitle from "../hooks/useDocumentTitle";
 import * as contactService from "../services/contactService";
 import { getErrorMessage } from "../services/api";
@@ -35,7 +35,6 @@ const Contact = () => {
       <div className="grid lg:grid-cols-3 gap-8">
         <div className="space-y-5">
           {[
-            { icon: FiMapPin, title: "Our office", text: "5th Floor, Tower B, Cyber City, Phase 3, Gurugram, Haryana, 122002, India" },
             { icon: FiMail, title: "Email us", text: "hello@voyageai.com" },
             { icon: FiPhone, title: "Call us", text: "+91 65456 46534" },
           ].map((item) => (

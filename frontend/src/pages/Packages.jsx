@@ -14,7 +14,7 @@ const Packages = () => {
   useDocumentTitle("Tour Packages");
   const [searchParams] = useSearchParams();
   const [search, setSearch] = useState(searchParams.get("search") || "");
-  const [filters, setFilters] = useState({ category: "", difficulty: "", minPrice: "", maxPrice: "", duration: "" });
+  const [filters, setFilters] = useState({ category: [], difficulty: [], minPrice: "", maxPrice: "", duration: "" });
   const [sort, setSort] = useState("");
   const [page, setPage] = useState(1);
   const [result, setResult] = useState({ data: [], pages: 1 });
@@ -30,6 +30,8 @@ const Packages = () => {
         const res = await tourService.getTours({
           search: debouncedSearch,
           ...filters,
+          category: filters.category.join(","),
+          difficulty: filters.difficulty.join(","),
           sort,
           page,
           limit: 9,
@@ -45,7 +47,7 @@ const Packages = () => {
   }, [debouncedSearch, filters, sort, page]);
 
   const resetFilters = () => {
-    setFilters({ category: "", difficulty: "", minPrice: "", maxPrice: "", duration: "" });
+    setFilters({ category: [], difficulty: [], minPrice: "", maxPrice: "", duration: "" });
     setSort("");
     setPage(1);
   };

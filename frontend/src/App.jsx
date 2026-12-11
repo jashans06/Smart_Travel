@@ -1,4 +1,5 @@
-import { Routes, Route } from "react-router-dom";
+import { useEffect } from "react";
+import { Routes, Route, useLocation } from "react-router-dom";
 import { Toaster } from "react-hot-toast";
 
 import Navbar from "./components/Navbar";
@@ -34,9 +35,20 @@ import ManageBookings from "./pages/dashboard/admin/ManageBookings";
 import ManageReviews from "./pages/dashboard/admin/ManageReviews";
 import ManageMessages from "./pages/dashboard/admin/ManageMessages";
 
+function ScrollToTop() {
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  }, [pathname]);
+
+  return null;
+}
+
 function App() {
   return (
     <div className="flex flex-col min-h-screen">
+      <ScrollToTop />
       <Toaster
         position="top-right"
         toastOptions={{

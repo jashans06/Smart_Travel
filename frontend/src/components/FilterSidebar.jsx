@@ -3,6 +3,22 @@ const difficulties = ["easy", "moderate", "challenging"];
 
 const FilterSidebar = ({ filters, onChange, onReset }) => {
   const set = (key, value) => onChange({ ...filters, [key]: value });
+  const toggle = (key, value) => {
+    const selected = Array.isArray(filters[key])
+      ? filters[key]
+      : filters[key]
+        ? [filters[key]]
+        : [];
+    set(key, selected.includes(value)
+      ? selected.filter((item) => item !== value)
+      : [...selected, value]);
+  };
+  const selectedCategories = Array.isArray(filters.category)
+    ? filters.category
+    : filters.category ? [filters.category] : [];
+  const selectedDifficulties = Array.isArray(filters.difficulty)
+    ? filters.difficulty
+    : filters.difficulty ? [filters.difficulty] : [];
 
   return (
    <aside className="card p-6 h-fit">
@@ -19,9 +35,9 @@ const FilterSidebar = ({ filters, onChange, onReset }) => {
           {categories.map((cat) => (
             <button
               key={cat}
-              onClick={() => set("category", filters.category === cat ? "" : cat)}
+              onClick={() => toggle("category", cat)}
               className={`px-3 py-1.5 rounded-full text-xs font-semibold capitalize border transition-colors ${
-                filters.category === cat
+                selectedCategories.includes(cat)
                   ? "bg-coral-500 text-white border-coral-500"
                   : "border-ink/10 text-ink/60 hover:border-coral-300"
               }`}
@@ -38,9 +54,9 @@ const FilterSidebar = ({ filters, onChange, onReset }) => {
           {difficulties.map((d) => (
             <button
               key={d}
-              onClick={() => set("difficulty", filters.difficulty === d ? "" : d)}
+              onClick={() => toggle("difficulty", d)}
               className={`flex-1 px-3 py-1.5 rounded-full text-xs font-semibold capitalize border transition-colors ${
-                filters.difficulty === d
+                selectedDifficulties.includes(d)
                   ? "bg-ocean-700 text-white border-ocean-700"
                   : "border-ink/10 text-ink/60 hover:border-ocean-300"
               }`}
